@@ -288,7 +288,6 @@ function filterGallery(category) {
 
 function searchGallery(query) {
     state.searchQuery = query;
-    document.getElementById('search-clear').hidden = !query;
     applyFilters();
 }
 
@@ -620,11 +619,6 @@ function setupEventListeners() {
     });
 
     searchInput.addEventListener('input', debounce(e => searchGallery(e.target.value), 300));
-    document.getElementById('search-clear').addEventListener('click', () => {
-        searchInput.value = '';
-        searchGallery('');
-        searchInput.focus();
-    });
 
     document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
     document.getElementById('fav-toggle-btn').addEventListener('click', toggleFavoritesView);
