@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Luminary – An immersive, dynamic image gallery showcasing stunning Nature, Architecture, and Tech photography with advanced search and filtering."
+    />
+    <meta
+      name="keywords"
+      content="image gallery, photography, nature, architecture, technology, lightbox, masonry"
+    />
+    <meta name="theme-color" content="#6366f1" />
+    <title>Luminary | Immersive Image Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="page-loader" class="page-loader" aria-hidden="true" role="status">
+      <div class="loader-inner">
+        <div class="loader-logo">
+          <span class="loader-star">✦</span>
+          <span class="loader-brand">Luminary</span>
+        </div>
+        <div class="loader-ring">
+          <div class="loader-ring-inner"></div>
+        </div>
+        <p class="loader-label">Curating your gallery…</p>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header" role="banner">
+      <div class="header-inner">
+        
+        <a href="#" class="logo" aria-label="Luminary Gallery — Return to home">
+          <span class="logo-icon" aria-hidden="true">✦</span>
+          <span class="logo-text">Luminary</span>
+        </a>
+
+        <div class="search-wrapper" role="search">
+          <label for="search-input" class="sr-only"
+            >Search images by title, description or category</label
+          >
+          <span class="search-icon" aria-hidden="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search images, categories…"
+            aria-label="Search gallery images"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+          />
+          <button
+            class="search-clear-btn"
+            id="search-clear"
+            aria-label="Clear search query"
+            title="Clear"
+            hidden
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="header-actions"
+          role="toolbar"
+          aria-label="Gallery controls"
+        >
+          <button
+            class="action-btn fav-toggle-btn"
+            id="fav-toggle-btn"
+            aria-label="Show favorites"
+            aria-pressed="false"
+            title="Show Favorites"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+            <span
+              class="fav-count-badge"
+              id="fav-count"
+              aria-label="0 favorites"
+              >0</span
+            >
+          </button>
+
+          
+          <button
+            class="action-btn theme-toggle-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            title="Toggle Theme"
+          >
+            <span class="icon-sun" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5" />
+                <path
+                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                />
+              </svg>
+            </span>
+            <span class="icon-moon" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="category-nav" aria-label="Filter gallery by category">
+        <div
+          class="category-tabs"
+          id="category-tabs"
+          role="tablist"
+          aria-label="Image categories"
+        >
+        </div>
+      </nav>
+    </header>
+
+    <main class="site-main" id="site-main" role="main">
+      <div class="main-container">
+        
+        <div class="gallery-stats-bar" aria-live="polite" aria-atomic="true">
+          <div class="stats-left">
+            <span class="stats-count" id="stats-count">Loading…</span>
+            <span class="stats-divider" aria-hidden="true">•</span>
+            <span class="stats-filter" id="stats-filter">All Categories</span>
+          </div>
+          <div class="stats-right" id="stats-right"></div>
+        </div>
+
+        <section aria-label="Photo gallery grid">
+          <div
+            class="gallery-grid"
+            id="gallery-grid"
+            role="list"
+            aria-label="Photo gallery"
+          >
+          </div>
+        </section>
+
+        <div class="load-more-section">
+          <button
+            class="load-more-btn"
+            id="load-more-btn"
+            aria-label="Load more images from Unsplash"
+            hidden
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Load More Images
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <div
+      class="modal-overlay"
+      id="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox viewer"
+      hidden
+    >
+      <div class="modal-box" id="modal-box" role="document">
+        <button
+          class="modal-ctrl-btn modal-close-btn"
+          id="modal-close"
+          aria-label="Close lightbox viewer"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+
+        <button
+          class="modal-ctrl-btn modal-nav-btn modal-prev-btn"
+          id="modal-prev"
+          aria-label="Previous image"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          class="modal-ctrl-btn modal-nav-btn modal-next-btn"
+          id="modal-next"
+          aria-label="Next image"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+
+        <div class="modal-image-area">
+          <img
+            class="modal-img"
+            id="modal-img"
+            src=""
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+          <div class="modal-img-actions" aria-label="Image actions">
+            <button
+              class="img-act-btn"
+              id="modal-fullscreen-btn"
+              aria-label="Toggle fullscreen"
+              title="Fullscreen"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+            <button
+              class="img-act-btn"
+              id="modal-download-btn"
+              aria-label="Download image"
+              title="Download"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </button>
+            <button
+              class="img-act-btn"
+              id="modal-share-btn"
+              aria-label="Share image"
+              title="Share"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-info-panel">
+          <div class="modal-info-scroll">
+            <span class="modal-badge" id="modal-badge"></span>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-description" id="modal-description"></p>
+            <p class="modal-photographer" id="modal-photographer" aria-label="Photographer credit"></p>
+          </div>
+          <div class="modal-info-footer">
+            <span
+              class="modal-counter"
+              id="modal-counter"
+              aria-live="polite"
+              aria-atomic="true"
+            ></span>
+            <button
+              class="modal-fav-btn"
+              id="modal-fav-btn"
+              aria-label="Add to favorites"
+              title="Favorite"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+              Favorite
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="toast-container"
+      id="toast-container"
+      aria-live="polite"
+      aria-atomic="true"
+      role="status"
+    ></div>
+
+    <button
+      class="scroll-top-btn"
+      id="scroll-top-btn"
+      aria-label="Scroll back to top"
+      title="Back to top"
+      hidden
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
